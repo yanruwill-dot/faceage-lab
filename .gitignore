@@ -1,0 +1,6 @@
+.DS_Store
+browser-check.json
+browser-upload-check.json
+real-model-check.json
+check-*.png
+test-face.jpg

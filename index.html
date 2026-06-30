@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FaceAge Lab | 脸部视觉年龄测验</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel">
+        <div class="brand-row">
+          <span class="mark">FA</span>
+          <span>FaceAge Lab</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">本地隐私测验 · 不上传照片 · 非医疗诊断</p>
+            <h1>测出你的脸部视觉年龄，再拿到一套可执行的医美与健康优化建议。</h1>
+            <p class="lede">它不是“看图算命”，而是把自拍观察、皮肤状态、作息压力和安全红旗放在一起，给出一个更接近真实决策的建议报告。</p>
+            <div class="hero-actions">
+              <a href="#test" class="primary-action">开始测验</a>
+              <button class="ghost-action" id="loadSample" type="button">填入示例</button>
+            </div>
+          </div>
+
+          <div class="scan-card" aria-label="脸部分析视觉示意">
+            <div class="face-plate">
+              <div class="scan-line"></div>
+              <div class="face-shape">
+                <span class="eye left"></span>
+                <span class="eye right"></span>
+                <span class="nose"></span>
+                <span class="mouth"></span>
+                <span class="cheek left"></span>
+                <span class="cheek right"></span>
+                <span class="forehead"></span>
+              </div>
+              <div class="metric-badge age">
+                <strong id="heroAge">--</strong>
+                <span>视觉年龄</span>
+              </div>
+              <div class="metric-badge glow">
+                <strong id="heroScore">--</strong>
+                <span>综合状态</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" id="test">
+        <aside class="input-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Step 01</p>
+            <h2>输入基本信息</h2>
+          </div>
+
+          <label class="field">
+            <span>实际年龄</span>
+            <input id="realAge" type="number" min="16" max="85" value="32" />
+          </label>
+
+          <label class="field">
+            <span>皮肤类型</span>
+            <select id="skinType">
+              <option value="normal">中性 / 稳定</option>
+              <option value="dry">偏干 / 屏障弱</option>
+              <option value="oily">偏油 / 易堵塞</option>
+              <option value="sensitive">敏感 / 易泛红</option>
+              <option value="mixed">混合型</option>
+            </select>
+          </label>
+
+          <label class="upload-box" for="facePhoto">
+            <input id="facePhoto" type="file" accept="image/*" />
+            <span class="upload-preview" id="uploadPreview">
+              <span>上传自拍，自动估算视觉年龄</span>
+              <small>照片只在本浏览器分析</small>
+            </span>
+          </label>
+          <p class="analysis-note" id="photoAnalysis">未上传图片时，可手动填写指标。</p>
+
+          <div class="panel-heading compact">
+            <p class="eyebrow">Step 02</p>
+            <h2>观察 8 个指标</h2>
+          </div>
+
+          <div class="sliders" id="sliders"></div>
+
+          <div class="panel-heading compact">
+            <p class="eyebrow">Step 03</p>
+            <h2>安全红旗</h2>
+          </div>
+
+          <div class="checks">
+            <label><input type="checkbox" value="mole" class="riskFlag" /> 痣或斑点近期变大、变黑、边界不规则</label>
+            <label><input type="checkbox" value="pain" class="riskFlag" /> 皮肤破溃、持续疼痛、反复出血或感染</label>
+            <label><input type="checkbox" value="pregnant" class="riskFlag" /> 妊娠、哺乳、免疫/凝血问题或正在用强效药</label>
+            <label><input type="checkbox" value="procedure" class="riskFlag" /> 近期做过光电、注射、手术或严重晒伤</label>
+          </div>
+        </aside>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <p class="eyebrow">Your report</p>
+              <h2 id="resultTitle">视觉年龄报告</h2>
+            </div>
+            <button id="copyReport" class="icon-button" type="button" title="复制报告">复制</button>
+          </div>
+
+          <div class="score-board">
+            <div class="age-ring">
+              <span id="visualAge">--</span>
+              <small>岁</small>
+            </div>
+            <div class="score-copy">
+              <p id="ageDelta">完成左侧测验后生成结果。</p>
+              <div class="bar">
+                <span id="scoreBar"></span>
+              </div>
+              <p id="scoreText">综合状态 -- / 100</p>
+            </div>
+          </div>
+
+          <div class="insight-strip" id="insightStrip"></div>
+
+          <div class="advice-grid">
+            <article>
+              <h3>护肤优先级</h3>
+              <ul id="skinAdvice"></ul>
+            </article>
+            <article>
+              <h3>医美咨询方向</h3>
+              <ul id="aestheticAdvice"></ul>
+            </article>
+            <article>
+              <h3>健康生活建议</h3>
+              <ul id="healthAdvice"></ul>
+            </article>
+            <article class="warning-card">
+              <h3>必须线下确认</h3>
+              <ul id="medicalAdvice"></ul>
+            </article>
+          </div>
+
+          <div class="source-box">
+            <strong>医学边界</strong>
+            <span>本工具只做健康教育和自我观察，不诊断疾病、不替代医生面诊。皮损变化、疼痛感染、注射/光电项目，应咨询皮肤科或持证医疗机构。</span>
+            <div class="source-links">
+              <a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" target="_blank" rel="noreferrer">AAD 防晒</a>
+              <a href="https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes" target="_blank" rel="noreferrer">AAD 痣的 ABCDE</a>
+              <a href="https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers" target="_blank" rel="noreferrer">FDA 填充剂安全</a>
+              <a href="https://www.fda.gov/news-events/press-announcements/fda-warns-companies-over-illegal-marketing-botox-and-related-products" target="_blank" rel="noreferrer">FDA 肉毒素风险</a>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./vendor/face-api.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
